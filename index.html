@@ -17,23 +17,24 @@
 <style>
 :root{
   --bg:#FFFFFF;
-  --sky-50:#F0F9FF;
-  --sky-100:#E0F2FE;
-  --sky-200:#BAE6FD;
+  --sky-25:#F8FCFF;
+  --sky-50:#F2F9FF;
+  --sky-100:#E6F4FF;
+  --sky-200:#D2EAFF;
   --sky-600:#0284C7;
   --sky-700:#0369A1;
   --sky-900:#0C4A6E;
   --tx:#0F172A;
   --mut:#475569;
-  --line:#CBE4F6;
+  --line:#DCEEFF;
   --ok:#047857;
   --ok-bg:#D1FAE5;
   --no:#BE123C;
   --no-bg:#FFE4E6;
   --lv:#B45309;
   --lv-bg:#FEF3C7;
-  --sh:0 3px 10px rgba(2,132,199,.08);
-  --sh-lg:0 12px 26px rgba(3,105,161,.16);
+  --sh:0 2px 8px rgba(2,132,199,.05);
+  --sh-lg:0 10px 24px rgba(3,105,161,.14);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{
@@ -42,7 +43,7 @@ body{
   color:var(--tx);
   min-height:100vh;
   overflow-x:hidden;
-  padding-bottom:36px;
+  padding-bottom:76px;
 }
 h1,h2,h3,.brand,.num{font-family:'Bricolage Grotesque','Plus Jakarta Sans',sans-serif}
 button,input,select{font:inherit;color:inherit;border:0;background:none}
@@ -57,9 +58,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   color:#FFFFFF;
   padding:13px 14px;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  box-shadow:0 3px 12px rgba(12,74,110,.18);
+  box-shadow:0 3px 12px rgba(12,74,110,.16);
 }
-.appbar-left{display:flex;align-items:center;gap:6px;min-width:0}
+.appbar-left{display:flex;align-items:center;gap:10px;min-width:0}
 .icon-btn{
   width:40px;height:40px;border-radius:50%;
   display:grid;place-items:center;
@@ -81,7 +82,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 /* Navigation Drawer */
 .scrim{
   position:fixed;inset:0;z-index:45;
-  background:rgba(15,23,42,.48);
+  background:rgba(15,23,42,.45);
   opacity:0;pointer-events:none;transition:opacity .25s;
 }
 .scrim.open{opacity:1;pointer-events:auto}
@@ -92,7 +93,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   display:flex;flex-direction:column;justify-content:space-between;
   transform:translateX(-102%);
   transition:transform .28s cubic-bezier(.2,.8,.2,1);
-  box-shadow:12px 0 32px rgba(12,74,110,.24);
+  box-shadow:12px 0 32px rgba(12,74,110,.2);
   border-radius:0 24px 24px 0;
   overflow:hidden;
 }
@@ -119,7 +120,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .d-divider{height:1px;background:var(--line);margin:6px 12px}
 .drawer-foot{
   margin:14px;padding:14px;border-radius:18px;
-  background:var(--sky-50);border:1px solid var(--line);
+  background:var(--sky-25);border:1px solid var(--line);
   display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
 .drawer-foot b{font-size:.86rem;display:block}
@@ -160,10 +161,10 @@ section{display:grid;gap:14px}
 .sec-title h3{font-size:1.02rem;font-weight:800;color:var(--sky-900)}
 .sec-title span{font-size:.78rem;color:var(--mut);font-weight:600}
 
-/* Sky Blue Cards */
+/* Ultra-Light Sky Blue Cards */
 .class-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .c-card{
-  background:var(--sky-50);border:1.5px solid var(--sky-200);
+  background:var(--sky-25);border:1.5px solid var(--line);
   border-radius:20px;padding:14px;text-align:left;
   box-shadow:var(--sh);transition:transform .12s,background .15s;
 }
@@ -172,34 +173,34 @@ section{display:grid;gap:14px}
 .c-head h4{font-size:1.04rem;font-weight:800;color:var(--sky-900)}
 .pct-chip{
   font-size:.74rem;font-weight:800;padding:3px 9px;border-radius:99px;
-  background:#FFFFFF;color:var(--sky-700);border:1px solid var(--sky-200);
+  background:#FFFFFF;color:var(--sky-700);border:1px solid var(--line);
 }
 .c-sub{font-size:.78rem;color:var(--mut);font-weight:600;margin-bottom:10px}
-.mini-bar{height:6px;border-radius:99px;background:#FFFFFF;overflow:hidden;margin-bottom:10px;border:1px solid var(--sky-100)}
+.mini-bar{height:6px;border-radius:99px;background:#FFFFFF;overflow:hidden;margin-bottom:10px;border:1px solid var(--line)}
 .mini-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sky-600),var(--sky-900));border-radius:99px}
 .c-counts{display:flex;justify-content:space-between;font-size:.76rem;font-weight:800}
 .ok{color:var(--ok)}.no{color:var(--no)}.lv{color:var(--lv)}
 
 /* Filter Card & Student Cards */
 .filter-card{
-  background:var(--sky-50);border:1.5px solid var(--sky-200);
+  background:var(--sky-25);border:1.5px solid var(--line);
   border-radius:20px;padding:14px;box-shadow:var(--sh);display:grid;gap:10px;
 }
 .row-2{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
 .fld{
-  width:100%;background:#FFFFFF;border:1.5px solid var(--sky-200);
+  width:100%;background:#FFFFFF;border:1.5px solid var(--line);
   border-radius:14px;padding:11px 13px;font-size:.9rem;font-weight:600;color:var(--tx);
 }
 .fld:focus{outline:none;border-color:var(--sky-600)}
 .strip{
   display:flex;justify-content:space-between;gap:6px;
-  background:#FFFFFF;border:1px solid var(--sky-200);padding:9px 12px;border-radius:12px;
+  background:#FFFFFF;border:1px solid var(--line);padding:9px 12px;border-radius:12px;
   font-size:.78rem;font-weight:800;
 }
 
 .st-list{display:grid;gap:10px}
 .st-card{
-  background:var(--sky-50);border:1.5px solid var(--sky-200);
+  background:var(--sky-25);border:1.5px solid var(--line);
   border-radius:20px;padding:14px;box-shadow:var(--sh);
   display:grid;gap:12px;
 }
@@ -207,7 +208,7 @@ section{display:grid;gap:14px}
 .st-info{display:flex;align-items:center;gap:11px;min-width:0}
 .roll-badge{
   width:42px;height:42px;border-radius:14px;flex-shrink:0;
-  background:#FFFFFF;color:var(--sky-900);border:1px solid var(--sky-200);
+  background:#FFFFFF;color:var(--sky-900);border:1px solid var(--line);
   display:grid;place-items:center;font-weight:800;font-size:.92rem;
 }
 .st-info h4{font-size:1rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -215,7 +216,7 @@ section{display:grid;gap:14px}
 .st-actions{display:flex;align-items:center;gap:6px}
 .mini-act{
   width:34px;height:34px;border-radius:11px;
-  background:#FFFFFF;border:1px solid var(--sky-200);color:var(--sky-700);
+  background:#FFFFFF;border:1px solid var(--line);color:var(--sky-700);
   display:grid;place-items:center;text-decoration:none;
 }
 .mini-act.del{color:var(--no);background:var(--no-bg);border-color:#FECDD3}
@@ -223,7 +224,7 @@ section{display:grid;gap:14px}
 /* Non-clickable Read-Only Attendance Status Display */
 .att-readonly-row{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  background:#FFFFFF;border:1px solid var(--sky-200);
+  background:#FFFFFF;border:1px solid var(--line);
   padding:8px 12px;border-radius:14px;
   user-select:none;pointer-events:none;
 }
@@ -237,13 +238,13 @@ section{display:grid;gap:14px}
 
 /* Report Cards */
 .rep-card{
-  background:var(--sky-50);border:1.5px solid var(--sky-200);
+  background:var(--sky-25);border:1.5px solid var(--line);
   border-radius:18px;padding:14px;box-shadow:var(--sh);
 }
 .rep-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .rep-top h4{font-size:.98rem;font-weight:800}
 .rep-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
-.rep-grid div{background:#FFFFFF;padding:8px 4px;border-radius:11px;border:1px solid var(--sky-200)}
+.rep-grid div{background:#FFFFFF;padding:8px 4px;border-radius:11px;border:1px solid var(--line)}
 .rep-grid b{display:block;font-size:.95rem;font-weight:800}
 .rep-grid span{font-size:.68rem;color:var(--mut);font-weight:700}
 
@@ -251,20 +252,38 @@ section{display:grid;gap:14px}
   width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
   background:linear-gradient(135deg,var(--sky-600),var(--sky-900));
   color:#FFFFFF;padding:13px 16px;border-radius:16px;
-  font-weight:800;font-size:.92rem;box-shadow:0 6px 16px rgba(3,105,161,.25);
+  font-weight:800;font-size:.92rem;box-shadow:0 6px 16px rgba(3,105,161,.22);
 }
 .btn-p:active{transform:scale(.98)}
 .btn-s{
-  background:#FFFFFF;border:1px solid var(--sky-200);
+  background:#FFFFFF;border:1px solid var(--line);
   color:var(--sky-900);padding:12px 14px;border-radius:14px;font-weight:700;
 }
+
+/* Bottom Back Bar (Thumb-friendly) */
+.bottom-back-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:25;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  display:flex;justify-content:center;
+}
+.bottom-back-btn{
+  width:100%;max-width:612px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--sky-50);border:1.5px solid var(--sky-200);
+  color:var(--sky-900);padding:11px 16px;border-radius:14px;
+  font-size:.9rem;font-weight:800;
+}
+.bottom-back-btn:active{background:var(--sky-100)}
 
 /* Bottom Sheet Modal */
 .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .modal .bg{position:absolute;inset:0;background:rgba(15,23,42,.52)}
 .sheet{
   position:relative;width:100%;max-width:520px;
-  background:#FFFFFF;border:1px solid var(--sky-200);border-radius:26px 26px 0 0;
+  background:#FFFFFF;border:1px solid var(--line);border-radius:26px 26px 0 0;
   padding:14px 18px 24px;box-shadow:0 -10px 30px rgba(0,0,0,.2);
   animation:slideUp .24s ease-out;
 }
@@ -276,7 +295,7 @@ label{display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin-bot
 .fld.err{border-color:var(--no);background:var(--no-bg)}
 
 #toast{
-  position:fixed;left:16px;right:16px;bottom:24px;z-index:70;
+  position:fixed;left:16px;right:16px;bottom:76px;z-index:70;
   max-width:460px;margin:0 auto;
   background:var(--sky-900);color:#FFFFFF;
   padding:13px 16px;border-radius:14px;
@@ -288,7 +307,7 @@ label{display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin-bot
 #toast.show{transform:translateY(0);opacity:1}
 #toast i{width:9px;height:9px;border-radius:50%;background:#4ADE80;flex-shrink:0}
 .empty{
-  background:var(--sky-50);border:1.5px dashed var(--sky-200);border-radius:20px;
+  background:var(--sky-25);border:1.5px dashed var(--line);border-radius:20px;
   padding:32px 16px;text-align:center;color:var(--mut);font-weight:600;font-size:.9rem;
 }
 </style>
@@ -297,9 +316,6 @@ label{display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin-bot
 
 <header class="appbar">
   <div class="appbar-left">
-    <button id="back-btn" class="icon-btn hidden" onclick="goBack()" aria-label="Back">
-      <svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-    </button>
     <button class="icon-btn" onclick="toggleDrawer(true)" aria-label="Menu">
       <svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -422,6 +438,14 @@ label{display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin-bot
     <div id="report-card-list" class="st-list"></div>
   </section>
 </main>
+
+<!-- Bottom Back Bar (Visible on sub-pages) -->
+<div id="bottom-back-bar" class="bottom-back-bar hidden">
+  <button class="bottom-back-btn" onclick="goBack()">
+    <svg class="i" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Back to Overview
+  </button>
+</div>
 
 <div id="add-student-modal" class="modal hidden" role="dialog" aria-modal="true">
   <div class="bg" onclick="closeAddStudentModal()"></div>
@@ -549,8 +573,27 @@ function applyTodayRecordsToStudents(){
 window.addEventListener('DOMContentLoaded', ()=>{
   populateClassSelects();
   renderOverview(); renderStudentsPage(); renderReportPreview();
+  history.replaceState({ page: 'overview' }, '');
   pullFromFirebase(false);
   setInterval(()=>pullFromFirebase(false), 5000);
+});
+
+/* Handle Android Hardware/Display Back Button */
+window.addEventListener('popstate', (e)=>{
+  if (!$('add-student-modal').classList.contains('hidden')){
+    closeAddStudentModal();
+    history.pushState({ page: currentPage }, '');
+    return;
+  }
+  if ($('drawer').classList.contains('open')){
+    toggleDrawer(false);
+    history.pushState({ page: currentPage }, '');
+    return;
+  }
+  const target = (e.state && e.state.page) ? e.state.page : 'overview';
+  if (currentPage !== 'overview'){
+    switchPage(target, false);
+  }
 });
 
 function populateClassSelects(){
@@ -564,13 +607,16 @@ function toggleDrawer(open){
   $('scrim').classList.toggle('open', open);
 }
 
-function switchPage(page){
+function switchPage(page, pushHistory=true){
+  if (pushHistory && page !== currentPage){
+    history.pushState({ page }, '');
+  }
   currentPage = page;
   ['overview','students','reports'].forEach(p=>{
     $(`page-${p}`).classList.toggle('hidden', p!==page);
     $(`nav-${p}`).classList.toggle('on', p===page);
   });
-  $('back-btn').classList.toggle('hidden', page==='overview');
+  $('bottom-back-bar').classList.toggle('hidden', page==='overview');
   const meta = {
     overview:['Overview','Teacher app live attendance'],
     students:['Class Students','Read-only teacher attendance'],
@@ -585,12 +631,14 @@ function switchPage(page){
 }
 
 function goBack(){
-  if (currentPage !== 'overview') switchPage('overview');
+  if (currentPage !== 'overview'){
+    switchPage('overview', true);
+  }
 }
 
 function openClassInStudents(id){
   $('students-class-select').value = id;
-  switchPage('students');
+  switchPage('students', true);
 }
 
 function renderOverview(){
@@ -784,7 +832,7 @@ function downloadReportPDF(){
     theme: 'grid',
     headStyles: { fillColor:[3,105,161], textColor:255, fontStyle:'bold', fontSize:10 },
     bodyStyles: { fontSize:9.5, textColor:[15,23,42] },
-    alternateRowStyles: { fillColor:[240,249,255] }
+    alternateRowStyles: { fillColor:[248,252,255] }
   });
   doc.save(`Nowtab_Admin_Class_${classId}_${period==='monthly' ? monthVal : 'Yearly'}.pdf`);
   showToast('PDF report downloaded');
@@ -812,7 +860,7 @@ if ("serviceWorker" in navigator && window.isSecureContext) {
         button.id = "pwa-update";
         button.type = "button";
         button.textContent = "Update available — reload";
-        button.style.cssText = "position:fixed;bottom:24px;right:18px;padding:12px 16px;background:#0C4A6E;color:#FFFFFF;border:1px solid #BAE6FD;border-radius:12px;font-weight:800;z-index:1000;cursor:pointer";
+        button.style.cssText = "position:fixed;bottom:76px;right:18px;padding:12px 16px;background:#0C4A6E;color:#FFFFFF;border:1px solid #BAE6FD;border-radius:12px;font-weight:800;z-index:1000;cursor:pointer";
         button.onclick = () => {
           if (!registration.waiting) return;
           acceptedUpdate = true;
